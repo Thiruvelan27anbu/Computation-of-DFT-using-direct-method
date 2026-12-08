@@ -4,7 +4,7 @@
 To perform and verify DFT using direct method by SCILAB.
 ## APPARATUS REQUIRED
 PC installed with SCILAB
-## PROGRAM 
+## PROGRAM .
 ### DFT DIRECT METHOD
 
 clc;
