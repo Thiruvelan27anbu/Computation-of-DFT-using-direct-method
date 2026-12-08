@@ -1,83 +1,68 @@
-# EXP 1 A : COMPUTATION OF DFT USING DIRECT AND FFT
+# EXPT 1: Computation-of-DFT-using-direct-method
 
-# AIM: 
+## AIM
+To perform and verify DFT using direct method by SCILAB.
+## APPARATUS REQUIRED
+PC installed with SCILAB
+## PROGRAM 
+### DFT DIRECT METHOD
 
-To Obtain DFT and FFT of a given sequence in SCILAB. 
-
-# APPARATUS REQUIRED: 
-PC installed with SCILAB. 
-
-# PROGRAM: 
-// DISCRETE FOURIER TRANSFORM 
 clc;
 clear;
-xn=[1 2 3 4 4 3 2 1];
-n1=0:1:length(xn)-1;
-subplot(3,1,1);
-plot2d3(n1,xn);
-xlabel('Time n');
-ylabel('Amplitude xn');
-title('Input Sequence');
-j=sqrt(-1);
-N=length(xn);
-Xk=zeros(1,N);
-for k=0:N-1
-for n=0:N-1
-Xk(k+1)=Xk(k+1)+xn(n+1)*exp((-j*2*%pi*k*n)/N);
-end
-end
-disp(Xk)
-K1=0:1:length(Xk)-1;
-magnitude=abs(Xk)
-subplot(3,1,2);
-plot2d3(K1,magnitude);
-xlabel('frequency(Hz)');
-ylabel('magnitude(gain)');
-title('magnitude spectrum');
-angle = atan(imag(Xk),real(Xk))
-subplot(3,1,3);
-plot2d3(K1,angle);
-xlabel('frequency(Hz)');
-ylabel('Phase');
-title('Phase spectrum')
-
-//DFT USING FFT
-clear;
-clc;
 close;
-xn = [1 2 3 4 4 3 2 1]
-n1=0:1:length(xn)-1;
-subplot(2,2,1);
-plot2d3(n1,xn);
+
+xn = [1 2 3 4 4 3 2 1];
+
+N = length(xn);
+n = 0:N-1;
+j = sqrt(-1);
+
+subplot(3,1,1);
+plot2d3(n,xn);
 xlabel('Time n');
 ylabel('Amplitude');
 title('Input Sequence');
-Xk = fft(xn);
-K1=0:1:length(Xk)-1;
-magnitude=abs(Xk)
-subplot(2,2,2);
-plot2d3(K1,magnitude);
-xlabel('frequency(Hz)');
-ylabel('magnitude(gain)');
-title('magnitude spectrum');
-angle = atan(imag(Xk),real(Xk))
-subplot(2,2,3);
-plot2d3(K1,angle);
-xlabel('frequency(Hz)');
-ylabel('Phase');
-title('Phase spectrum')
-y= ifft(Xk)
-n2=0:1:length(y)-1;
-subplot(2,2,4)
-plot2d3(n2,y)
-xlabel('Time n');
-ylabel('Amplitude');
-title('Inverse FFT OF X(K)');
-# OUTPUT: 
-<img width="1596" height="835" alt="image" src="https://github.com/user-attachments/assets/4afa1718-27a1-4a05-9c72-94d9295807b2" />
 
-<img width="1600" height="740" alt="WhatsApp Image 2026-11-10 at 9 01 16 AM" src="https://github.com/user-attachments/assets/e8acf36a-965a-4a23-8fb3-b9be0a9b0ece" />
+// DFT using Direct Method
+Xk = zeros(1,N);
+
+for k = 0:N-1
+    for n = 0:N-1
+        Xk(k+1) = Xk(k+1) + xn(n+1)*exp(-j*2*%pi*k*n/N);
+    end
+end
+
+k = 0:N-1;
+
+// Magnitude Spectrum
+magnitude = abs(Xk);
+
+subplot(3,1,2);
+plot2d3(k,magnitude);
+xlabel('Frequency k');
+ylabel('Magnitude');
+title('Magnitude Spectrum');
+
+// Phase Spectrum
+phase = atan(imag(Xk),real(Xk));
+
+subplot(3,1,3);
+plot2d3(k,phase);
+xlabel('Frequency k');
+ylabel('Phase (Radians)');
+title('Phase Spectrum');
 
 
-# RESULT: 
-Thus, the DFT of the given sequence was successfully computed using both the Direct Method and FFT in SCILAB, and the corresponding output graphs were obtained successfully.
+### CALCULATIONS:
+<img width="1599" height="899" alt="image" src="https://github.com/user-attachments/assets/092d5327-02f4-4e4a-80bb-164599fd559d" />
+<img width="1599" height="899" alt="image" src="https://github.com/user-attachments/assets/7243cf09-f67d-4f03-b4f5-f5a21fa15b24" />
+
+
+### SAMPLE OUTPUT:
+<img width="1600" height="1558" alt="image" src="https://github.com/user-attachments/assets/6a6e9246-42b3-4d57-bbc2-c6617d2810c7" />
+
+
+
+## RESULT:
+Thus,  DFT using direct method for two given sequences were performed and its result was verified.
+
